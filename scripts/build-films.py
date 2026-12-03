@@ -4,9 +4,11 @@
 Usage: python3 scripts/build-films.py <daily-recaps dir> [--only DATE ...]
 
 For each day folder (YYYY-MM-DD) it takes the newest film (ai-wtf-daily-<d>[-vN].mp4),
-re-encodes it to 720p for the web, converts the .srt to .vtt, grabs a poster frame,
-and reads the question and chapters from youtube-description.txt. It writes
-public/films/<d>.{mp4,vtt,jpg} and src/data/films.json.
+grabs a poster frame and reads the question and chapters from youtube-description.txt.
+If the folder has youtube.txt (the video id on the AI WTF channel), the page plays the
+YouTube copy and no mp4 is kept here; otherwise it re-encodes a 720p mp4 and a .vtt as a
+fallback. It writes public/films/<d>.{jpg[,mp4,vtt]}, public/films/feed.xml (RSS) and
+src/data/films.json. Run it whenever a film is added or uploaded; a push to main deploys it.
 
 Added 2026-12-01 by Claude Opus 5.5 (thread "WTF: Make daily recap videos") for Mike Wolf.
 """
@@ -60,8 +62,15 @@ def main():
             continue
         base = mp4[:-4]
         dst = os.path.join(out_dir, d)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", os.path.join(folder, mp4), "-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", dst + ".mp4"], check=True)
-        dur = duration(dst + ".mp4")
+        yt_file = os.path.join(folder, "youtube.txt")
+        youtube = open(yt_file).read().strip() if os.path.exists(yt_file) else None
+        dur = duration(os.path.join(folder, mp4))
+        if youtube:
+            for ext in (".mp4", ".vtt"):
+                if os.path.exists(dst + ext):
+                    os.remove(dst + ext)
+        else:
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", os.path.join(folder, mp4), "-vf", "scale=1280:-2", "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", dst + ".mp4"], check=True)
         question, chapters = "", []
         desc = os.path.join(folder, "youtube-description.txt")
         if os.path.exists(desc):
@@ -74,9 +83,9 @@ def main():
         # Poster: a few seconds into the WTF chapter, the day's best picture; else 40% in.
         wtf = [c["t"] for c in chapters if c["title"].startswith("WTF")]
         at = wtf[0] + 4 if wtf else dur * 0.4
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{at:.2f}", "-i", dst + ".mp4", "-frames:v", "1", "-vf", "scale=640:-2", "-q:v", "4", dst + ".jpg"], check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{at:.2f}", "-i", os.path.join(folder, mp4), "-frames:v", "1", "-vf", "scale=640:-2", "-q:v", "4", dst + ".jpg"], check=True)
         srt = os.path.join(folder, base + ".srt")
-        if os.path.exists(srt):
+        if os.path.exists(srt) and not youtube:
             srt_to_vtt(srt, dst + ".vtt")
         by[d] = {
             "id": d,
@@ -84,15 +93,46 @@ def main():
             "date": key,
             "question": question,
             "seconds": round(dur, 1),
-            "src": f"/films/{d}.mp4",
+            "youtube": youtube,
+            "src": None if youtube else f"/films/{d}.mp4",
             "poster": f"/films/{d}.jpg",
-            "captions": f"/films/{d}.vtt" if os.path.exists(srt) else None,
+            "captions": f"/films/{d}.vtt" if os.path.exists(srt) and not youtube else None,
             "chapters": chapters,
         }
-        print("ok", d, mp4, f"{os.path.getsize(dst + '.mp4') / 1e6:.1f} MB")
+        print("ok", d, mp4, "youtube " + youtube if youtube else "local mp4")
     films = sorted(by.values(), key=lambda f: f["id"])
     json.dump(films, open(data_path, "w"), indent=1)
     open(data_path, "a").write("\n")
+    write_feed(films)
+
+
+def write_feed(films):
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    from xml.sax.saxutils import escape
+    site = "https://ai-wtf.org"
+    items = []
+    def month_end(ym):
+        import calendar
+        y, m = map(int, ym.split("-"))
+        return f"{ym}-{calendar.monthrange(y, m)[1]:02d}"
+
+    for f in sorted(films, key=lambda f: (f["date"] if len(f["date"]) == 10 else month_end(f["date"]), f["kind"] == "wrap"), reverse=True):
+        link = f"{site}/films?film={f['id']}"
+        day = f["date"] if len(f["date"]) == 10 else month_end(f["date"])
+        when = datetime.fromisoformat(day).replace(hour=21, tzinfo=timezone.utc)
+        title = ("The month: " if f["kind"] == "wrap" else "") + f["question"]
+        items.append(
+            f"<item><title>{escape(title)}</title><link>{link}</link><guid>{link}</guid>"
+            f"<pubDate>{format_datetime(when)}</pubDate><description>{escape(f['question'])}</description></item>"
+        )
+    feed = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+        f"<title>AI WTF Daily</title><link>{site}/films</link>"
+        "<description>One day of a human running a team of AIs, in under a minute.</description>"
+        + "".join(items) + "</channel></rss>\n"
+    )
+    open(os.path.join(out_dir, "feed.xml"), "w", encoding="utf-8").write(feed)
 
 
 if __name__ == "__main__":
