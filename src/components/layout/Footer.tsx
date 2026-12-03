@@ -11,6 +11,7 @@ interface FooterProps {
 
 const explore = [
   { name: "The Podcast", href: "/podcast" },
+  { name: "AI WTF Daily films", href: "/films" },
   { name: "Writing", href: "/writing" },
   { name: "Since January", href: "/since-january" },
   { name: "The Workshop", href: "/workshop" },

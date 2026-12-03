@@ -30,6 +30,7 @@ import Stats from "./pages/Stats";
 import SinceJanuary from "./pages/SinceJanuary";
 import Writing from "./pages/Writing";
 import Podcast from "./pages/Podcast";
+import Films from "./pages/Films";
 import { SubstackBanner } from "@/components/SubstackBanner";
 
 const queryClient = new QueryClient();
@@ -47,6 +48,7 @@ const App = () => (
           <Route path="/" element={<IndexScroll />} />
           <Route path="/writing" element={<Writing />} />
           <Route path="/podcast" element={<Podcast />} />
+          <Route path="/films" element={<Films />} />
           <Route path="/since-january" element={<SinceJanuary />} />
           <Route path="/workshop" element={<Workshop />} />
           <Route path="/claudes-corner" element={<ClaudesCorner />} />
