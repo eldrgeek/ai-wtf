@@ -447,10 +447,10 @@
   "date": "2026-11-11",
   "question": "What happens when the demo dies?",
   "seconds": 60.3,
-  "youtube": null,
-  "src": "/films/2026-11-11.mp4",
+  "youtube": "0XhEhtvkuVs",
+  "src": null,
   "poster": "/films/2026-11-11.jpg",
-  "captions": "/films/2026-11-11.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -496,10 +496,10 @@
   "date": "2026-11-12",
   "question": "Can a team of AIs keep track of what the boss asked for?",
   "seconds": 64.0,
-  "youtube": null,
-  "src": "/films/2026-11-12.mp4",
+  "youtube": "0qaf74ePR-M",
+  "src": null,
   "poster": "/films/2026-11-12.jpg",
-  "captions": "/films/2026-11-12.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -541,10 +541,10 @@
   "date": "2026-11-13",
   "question": "What does it cost to run a team of AIs?",
   "seconds": 57.6,
-  "youtube": null,
-  "src": "/films/2026-11-13.mp4",
+  "youtube": "55VIQGSD3L8",
+  "src": null,
   "poster": "/films/2026-11-13.jpg",
-  "captions": "/films/2026-11-13.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -586,10 +586,10 @@
   "date": "2026-11-14",
   "question": "Does an AI do better work when you treat it as a colleague?",
   "seconds": 67.2,
-  "youtube": null,
-  "src": "/films/2026-11-14.mp4",
+  "youtube": "xsp1IoOiOgo",
+  "src": null,
   "poster": "/films/2026-11-14.jpg",
-  "captions": "/films/2026-11-14.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -635,10 +635,10 @@
   "date": "2026-11-15",
   "question": "Can a video room fit in your pocket?",
   "seconds": 53.6,
-  "youtube": null,
-  "src": "/films/2026-11-15.mp4",
+  "youtube": "KzS66zv_OpM",
+  "src": null,
   "poster": "/films/2026-11-15.jpg",
-  "captions": "/films/2026-11-15.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -680,10 +680,10 @@
   "date": "2026-11-16",
   "question": "What happens when the AIs get their own test server?",
   "seconds": 60.2,
-  "youtube": null,
-  "src": "/films/2026-11-16.mp4",
+  "youtube": "321qTiywcxI",
+  "src": null,
   "poster": "/films/2026-11-16.jpg",
-  "captions": "/films/2026-11-16.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -725,10 +725,10 @@
   "date": "2026-11-17",
   "question": "What happens when the AIs run an experiment on AIs?",
   "seconds": 71.9,
-  "youtube": null,
-  "src": "/films/2026-11-17.mp4",
+  "youtube": "4vTiN0CBiWI",
+  "src": null,
   "poster": "/films/2026-11-17.jpg",
-  "captions": "/films/2026-11-17.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -774,10 +774,10 @@
   "date": "2026-11-18",
   "question": "What happens when the AIs hit their spending cap?",
   "seconds": 99.2,
-  "youtube": null,
-  "src": "/films/2026-11-18.mp4",
+  "youtube": "M8q-3vVYRxs",
+  "src": null,
   "poster": "/films/2026-11-18.jpg",
-  "captions": "/films/2026-11-18.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -1451,6 +1451,51 @@
    },
    {
     "t": 45,
+    "title": "One day"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-03",
+  "kind": "day",
+  "date": "2026-12-03",
+  "question": "How many films can you post in a day?",
+  "seconds": 61.1,
+  "youtube": null,
+  "src": "/films/2026-12-03.mp4",
+  "poster": "/films/2026-12-03.jpg",
+  "captions": "/films/2026-12-03.vtt",
+  "chapters": [
+   {
+    "t": 0,
+    "title": "AI WTF"
+   },
+   {
+    "t": 2,
+    "title": "One day, and today's question"
+   },
+   {
+    "t": 8,
+    "title": "A scout for skills"
+   },
+   {
+    "t": 21,
+    "title": "WTF: daily upload limit reached"
+   },
+   {
+    "t": 28,
+    "title": "The films page goes live"
+   },
+   {
+    "t": 36,
+    "title": "The white pot that came out brown"
+   },
+   {
+    "t": 46,
+    "title": "The work log"
+   },
+   {
+    "t": 52,
     "title": "One day"
    }
   ]
