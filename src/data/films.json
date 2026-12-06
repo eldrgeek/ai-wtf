@@ -831,10 +831,10 @@
   "date": "2026-11-19",
   "question": "Who notices when an AI goes quiet?",
   "seconds": 58.8,
-  "youtube": null,
-  "src": "/films/2026-11-19.mp4",
+  "youtube": "6fJj2fJR9Xg",
+  "src": null,
   "poster": "/films/2026-11-19.jpg",
-  "captions": "/films/2026-11-19.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -876,10 +876,10 @@
   "date": "2026-11-20",
   "question": "What happens when you ask your AIs to keep you on plan?",
   "seconds": 78.7,
-  "youtube": null,
-  "src": "/films/2026-11-20.mp4",
+  "youtube": "E9Q_qLzhShw",
+  "src": null,
   "poster": "/films/2026-11-20.jpg",
-  "captions": "/films/2026-11-20.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -925,10 +925,10 @@
   "date": "2026-11-21",
   "question": "What happens when the boss leaves the computer behind?",
   "seconds": 64.4,
-  "youtube": null,
-  "src": "/films/2026-11-21.mp4",
+  "youtube": "gHwLI_S07-g",
+  "src": null,
   "poster": "/films/2026-11-21.jpg",
-  "captions": "/films/2026-11-21.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -974,10 +974,10 @@
   "date": "2026-11-22",
   "question": "Can AIs manage AIs?",
   "seconds": 73.1,
-  "youtube": null,
-  "src": "/films/2026-11-22.mp4",
+  "youtube": "_wzGBnwWCWI",
+  "src": null,
   "poster": "/films/2026-11-22.jpg",
-  "captions": "/films/2026-11-22.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -1027,10 +1027,10 @@
   "date": "2026-11-23",
   "question": "How long has the boss been talking to AIs?",
   "seconds": 69.8,
-  "youtube": null,
-  "src": "/films/2026-11-23.mp4",
+  "youtube": "q7rn99cMS88",
+  "src": null,
   "poster": "/films/2026-11-23.jpg",
-  "captions": "/films/2026-11-23.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -1076,10 +1076,10 @@
   "date": "2026-11-24",
   "question": "Can a paper plan run an AI team?",
   "seconds": 68.2,
-  "youtube": null,
-  "src": "/films/2026-11-24.mp4",
+  "youtube": "28-Tpv1q4Nk",
+  "src": null,
   "poster": "/films/2026-11-24.jpg",
-  "captions": "/films/2026-11-24.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -1125,10 +1125,10 @@
   "date": "2026-11-25",
   "question": "Can an AI coach keep the boss on his plan?",
   "seconds": 61.0,
-  "youtube": null,
-  "src": "/films/2026-11-25.mp4",
+  "youtube": "O5lnRVpUHrM",
+  "src": null,
   "poster": "/films/2026-11-25.jpg",
-  "captions": "/films/2026-11-25.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -1166,10 +1166,10 @@
   "date": "2026-11-26",
   "question": "Does one thing on paper get done?",
   "seconds": 54.2,
-  "youtube": null,
-  "src": "/films/2026-11-26.mp4",
+  "youtube": "JozUr8ff_J4",
+  "src": null,
   "poster": "/films/2026-11-26.jpg",
-  "captions": "/films/2026-11-26.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -1207,10 +1207,10 @@
   "date": "2026-11-27",
   "question": "Can the team build a robot to do its own merging?",
   "seconds": 63.1,
-  "youtube": null,
-  "src": "/films/2026-11-27.mp4",
+  "youtube": "ikJIgO45O6I",
+  "src": null,
   "poster": "/films/2026-11-27.jpg",
-  "captions": "/films/2026-11-27.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -1252,10 +1252,10 @@
   "date": "2026-11-28",
   "question": "Can an AI copy an app, then drive the real one?",
   "seconds": 63.0,
-  "youtube": null,
-  "src": "/films/2026-11-28.mp4",
+  "youtube": "q5xzpYzdtKY",
+  "src": null,
   "poster": "/films/2026-11-28.jpg",
-  "captions": "/films/2026-11-28.vtt",
+  "captions": null,
   "chapters": [
    {
     "t": 0,
@@ -1492,6 +1492,96 @@
    },
    {
     "t": 46,
+    "title": "The work log"
+   },
+   {
+    "t": 52,
+    "title": "One day"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-04",
+  "kind": "day",
+  "date": "2026-12-04",
+  "question": "What does a deploy cost now?",
+  "seconds": 71.1,
+  "youtube": null,
+  "src": "/films/2026-12-04.mp4",
+  "poster": "/films/2026-12-04.jpg",
+  "captions": "/films/2026-12-04.vtt",
+  "chapters": [
+   {
+    "t": 0,
+    "title": "AI WTF"
+   },
+   {
+    "t": 2,
+    "title": "One day, and today's question"
+   },
+   {
+    "t": 8,
+    "title": "WTF: 558 deploys in a month"
+   },
+   {
+    "t": 21,
+    "title": "Move the rest in the background"
+   },
+   {
+    "t": 33,
+    "title": "Notes left in a room"
+   },
+   {
+    "t": 44,
+    "title": "Musicians in a chain"
+   },
+   {
+    "t": 53,
+    "title": "The work log"
+   },
+   {
+    "t": 62,
+    "title": "One day"
+   }
+  ]
+ },
+ {
+  "id": "2026-12-05",
+  "kind": "day",
+  "date": "2026-12-05",
+  "question": "Can a guide tell when a window is really closed?",
+  "seconds": 60.4,
+  "youtube": null,
+  "src": "/films/2026-12-05.mp4",
+  "poster": "/films/2026-12-05.jpg",
+  "captions": "/films/2026-12-05.vtt",
+  "chapters": [
+   {
+    "t": 0,
+    "title": "AI WTF"
+   },
+   {
+    "t": 2,
+    "title": "One day, and today's question"
+   },
+   {
+    "t": 9,
+    "title": "Fifty-one sites moved"
+   },
+   {
+    "t": 18,
+    "title": "WTF: the store is closed (it isn't)"
+   },
+   {
+    "t": 31,
+    "title": "Every button gets a tooltip"
+   },
+   {
+    "t": 40,
+    "title": "Say that again"
+   },
+   {
+    "t": 47,
     "title": "The work log"
    },
    {
